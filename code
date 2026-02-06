@@ -1,0 +1,27 @@
+img = imread('cameraman.tif');
+% Display image
+figure;
+imshow(img);
+title('Cameraman Image');
+% Convert to double
+imgD = double(img);
+% Pixel statistics
+minVal = min(imgD(:));
+maxVal = max(imgD(:));
+meanVal = mean(imgD(:));
+medianVal = median(imgD(:));
+stdVal = std(imgD(:));
+varVal = var(imgD(:));
+entropyVal = entropy(img);
+% Display results
+fprintf('Minimum Pixel Value: %.2f\n', minVal);
+fprintf('Maximum Pixel Value: %.2f\n', maxVal);
+fprintf('Mean Pixel Value: %.2f\n', meanVal);
+fprintf('Median Pixel Value: %.2f\n', medianVal);
+fprintf('Standard Deviation: %.2f\n', stdVal);
+fprintf('Variance: %.2f\n', varVal);
+fprintf('Entropy: %.4f\n', entropyVal);
+% Histogram
+figure;
+imhist(img);
+title('Histogram of Cameraman Image');
